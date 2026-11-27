@@ -73,6 +73,19 @@ dependencies between edited layers can still introduce some deviation from the b
 deviates from the batch solution. **Both modes provide strong editing
 performance and stability; we recommend computing $r_{t}$ ($v_{t}$) on $W_{t-1}$.**
 
+## Results
+**Qwen3-8B, 10,000 edits, batch size = 1 (sequential editing), compared with batch MEMIT.**
+
+| Method               | Success Rate ↑    | Generality ↑   | Locality ↑   |
+| -------------------- | -------- | -------- | -------- |
+| **CounterFact**      |          |          |          |
+| MEMIT (Batch)        | 92.1     | **50.1** | 8.5      |
+| MEMIT-BE ($v_{t}$ by $W_0$)   | 89.7     | 48.2     | **9.0**  |
+| MEMIT-BE ($v_{t}$ by $W_{t-1}$ ) | **93.8** | 48.1     | 8.3      |
+| **ZSRE**             |          |          |          |
+| MEMIT (Batch)        | 91.3     | 85.9     | 36.9     |
+| MEMIT-BE ($v_{t}$ by $W_0$)   | 88.8     | 83.7     | 37.4     |
+| MEMIT-BE ($v_{t}$ by $W_{t-1}$) | **98.3** | **89.9** | **37.8** |
 
 ## Repository layout
 
