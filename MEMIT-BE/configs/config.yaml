@@ -1,0 +1,57 @@
+defaults:
+  - algs: memit-bese
+  - llms: qwen3-8b
+  - _self_
+
+seed: 0
+gpu: 0
+model_dtype: bfloat16 #choices=["auto","float32","bfloat16"]
+bs: 100
+# Do not reuse per-example MEMIT value vectors unless a run explicitly opts in.
+# Sequential edits depend on the current model state, so stale v/z reuse can
+# invalidate the experiment. Original covariance caches remain enabled.
+memit_v_cache: false
+memit_v_cache_flush_every: 25
+# Optionally select edits whose subject lookup token is not at sequence position 0.
+skip_first_token_edits: false
+selection_pool_size: null
+# Optional ordered, model-independent list of safe record IDs. This takes
+# precedence over tokenizer-specific skip_first_token_edits filtering.
+selection_manifest: null
+data: multi_counterfact_10000 # choices=[multi_counterfact_10000,zsre_mend_eval_10000]
+num_edits: 2000
+test_only: False
+baseline_only: False # evaluate the untouched model and exit without editing
+baseline_save_name: 100
+debug_mode: False #edit a small number of samples, for debug only,
+#it will not save model, you can ignore it.
+c_edit: False #continue to edit from previous edited model, you must ensure the previous checkpoint exists.
+eval_every: 1000000 # Effectively disables intermediate evaluation by default.
+kp_gpu: True # Keep accumulated historical second moments/inverses on GPU
+save_model: False
+
+save_name: default #the prefix of the name of saved model, {dataset}-{save_name}-{model_name}.pt
+#format of save_name: 2000-bs100
+load_name: default #the prefix of the name of saved model to be loaded, {dataset}-{load_name}-{model_name}.pt
+#format of save_name: 2000-bs100
+data_dir: data/raw
+results_dir: results
+cache_dir: cache
+
+pre_eval: False
+lw_eval: False
+lbq_eval: False
+glue_eval: True
+glue_number_of_tests: 200
+glue_eval_batch_size: 4 # question count; MMLU candidate scoring uses 4x sequences
+edit_eval: False
+loc_eval: True
+loc_eval_batch_size: 64
+loc_eval_top_k: 1
+loc_eval_top_ks: null
+# Keep the historical one-shot ZSRE evaluation by default. Enable this only
+# when many/long prompts make the full logits tensor too large for GPU memory.
+zsre_eval_low_memory: False
+zsre_eval_batch_size: 8
+large: False
+

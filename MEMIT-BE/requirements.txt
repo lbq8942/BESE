@@ -1,0 +1,12 @@
+accelerate
+datasets
+hydra-core
+nltk
+numpy
+omegaconf
+scikit-learn
+scipy
+sentencepiece
+torch
+tqdm
+transformers
