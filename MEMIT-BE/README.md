@@ -1,5 +1,6 @@
 # MEMIT-BE
 
+**2026/09/25 Paper accepted to NeurIPS 2026.** 🎉
 
 This repository provides the official implementation and code for the paper **"Rethinking Sequential Locate-Then-Edit: Optimality and Stability"**.
 
