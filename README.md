@@ -143,3 +143,8 @@ python main.py \
 | `model_dtype` | Numerical precision used to load and run the model. |
 | `save_name` | Name used for the experiment's output directory and results. |
 | `algs.z_on_current_model` | Compute each new `z` on the previously edited prefix model before restoring `W0`. |
+
+
+
+<img width="9933" height="14043" alt="379096d3bf3b5558baa2829a3a6db324" src="https://github.com/user-attachments/assets/0df6fe25-3875-4420-ad52-08ca02cd1220" />
+
